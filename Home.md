@@ -1,2 +1,2 @@
-[[/images/real2021.png|REAL2021 logo]]  
+[[/images/banner2021.gif|REAL2021 banner]]  
 Welcome to the REAL2021_starter_kit wiki!
