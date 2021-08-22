@@ -1,5 +1,3 @@
-# REAL environment
-
 The REAL environment is a standard gym environment.  
 It includes a 7DoF kuka arm with a 2Dof gripper, a table with 3 objects on it and a camera looking at the table from the top.   
 The gripper has four touch sensors on the inner part of its links.  
