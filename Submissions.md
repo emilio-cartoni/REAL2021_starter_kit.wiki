@@ -31,7 +31,13 @@ If they are python libraries, you can simply installed them into the conda envir
 Remember to also add them to the environment.yml file, so that they will also be installed inside the container when submitting.  
 If your controllers needs special system libraries, you will have to modify the Dockerfile so as to include them as well.
 
-
+# How can I enable GPU support in the image built?
+You can de-comment the line `#gpu_support=true` in `build.sh` to change the Dockerfile recipe for the image build.  
+The recipe with GPU support will use the tensorflow base image that has GPU support.  
+This will result in a bigger image, but the submission inside the resulting image will make use of the GPUs when invoked with the `--gpus` flag, i.e.
+```
+docker run --gpus all -it real2021submission:latest /root/miniconda3/bin/conda run -n real_robots python docker_evaluation.py
+```
 
 
 
