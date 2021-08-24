@@ -1,3 +1,8 @@
+- **Error message "FileNotFoundError: [Errno 2] No such file or directory: 'transitions_file.npz'"**  
+This means that the baseline is configured to look for a file called "transitions_file.npz" but it could not find it.  
+This file contains the experience gathered during the intrinsic phase.  
+To avoid the error, you have to run the intrinsic phase first - the baseline will automatically save a transitions_file.npz at the end of the intrinsic phase.  
+
 - **Error message "Exception: Action type cannot be macro_action in Round 2"**  
 The macro_action cannot be used in the "Hard" environment (see options.yml file to either change control type or environment version)
 
