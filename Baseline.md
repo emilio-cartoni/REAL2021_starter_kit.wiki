@@ -31,23 +31,31 @@ The abstractor is the component that modify the actions elements to ensure that 
 The Planner component has an instance of the abstraction tool available which will allow it to access the distance associated with each level of abstraction. The planner uses the abstractor to make ever more abstract plans until he finds a plane, where "more and more abstract" means more collapse between states. Before moving on to planning, it prepare the actions in the following way: calculate the distance between each precondition and postcondition and if this is smaller than the distance associated with the current abstraction, then the action in question is ignored. The abstraction is done incrementally from the bottom up until a plane is found. This will ensure that it prefer plans with lower abstraction.
 
 ## Config file
-The agent's behavior also depends on hyperparameters specified in the config.yaml file. These parameters are divided into 3 different categories: abstraction, planner and simulation. Below we explain their semantics:
+The agent's behavior also depends on hyper-parameters specified in the config.yml file. These parameters are divided into 3 different categories: abstraction, planner and simulation. Below we explain their semantics:
  - Abstraction:
    - precision: allows to truncate the numbers contained in the vector representing the state of the world to the i-th digit after the comma.
    - n_obj: allow to specify how many objects is present in the simulation
    - type: with the possible values ​​[pos, pos_noq, image, filtered_mask] allows you to specify if you want to use the position of the objects with quaternion, position of the objects without quaternion, world situation image and world situation mask respectively.
    - total_abstraction: allows you to specify how many equally distributed samples you want to take in the set of differences experienced between precondition and postcondition
    - percentage_of_actions_ignored_at_the_extremes: allows you to specify the percentage that you want to ignore at the extremes of the actions (sorted). This variable was made in such a way as to be able to eliminate the most unlikely actions to be performed.
+   - pre_trained_vae: If True, it will attempt to reload the last trained VAE instead of training it again at the start of the extrinsic phase.
  - Planner:
    - replan: allows you to specify if you want the agent to replan after each action performed
    - try_random: allows you to specify if you want the agent to do random actions if he does not find a plan
    - type: with the possible values ​​[mega, noplan] it allows to specify if you want to plan, or not
-   - action_size: allows you to specify the length of the actions that the planner takes into consideration in order to give an upper limit to the sequence of actions to be planned
+ - Exploration:
+   - autoconfig: if True, it automatically configures the following parameters of this section based on the EVALUATION_ACTION_TYPE chosen in options.yml. It can only work with macro_action and joints.
+   - action_size: allows you to specify the length of the actions
+   - action_parts_max: number of maximum parts of the sequence to be generated for each action
+   - home_duration: timesteps devoted to returning to the home position when generating sequences
  - Simulation:
-   - experience_data: allows you to specify the file to be used to face the extrinsic phase
+   - experience_data: allows you to specify the transitions experience file to be used in the extrinsic phase
+   - save_with_seed: add a random number in the filename when saving intrinsic phase experience
+   - compressed_data: if true, transition experience data will be saved and loaded using .npz files (compressed .npy).
    - extrinsic_steps: the length of an extrinsic trial (10.000 timesteps) 
    - save_images: allows you to specify if you want the actions to contain in preconditions and postconditions the state image rather than just the coordinates of the cube.
    - save_masks: allows you to specify if you want the actions to contain in preconditions and postconditions the state mask, where a mask is a image that specify what object is content in each image pixel, rather than just the coordinates of the cube.
+   - save_positions: adds the objects positions in the pre and post conditions.
    - use_experience_data: allows you to specify if you want to use the file specified in "experience_data", or (if false) if you want to use the actions collected in the intrinsic phase just carried out
 
 # Experience data
