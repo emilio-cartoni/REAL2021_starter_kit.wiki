@@ -56,21 +56,14 @@ This npy file contains several numpy.ndarray consisting of three elements:
 - pre condition: it is a triple containing the image, the coordinates and the mask which represented the world state before execute the action.  
 - action: it is the action executed to get the post condition
 - post condition: it is a triple containing the image, the coordinates and the mask which represented the world state after execute the action.  
-If save_images or save_masks are set to false in the config file, the corrisponding elements in the pre and post conditions will have no value.
+If save_images or save_masks are set to false in the config file, the corresponding elements in the pre and post conditions will have no value.
 
 **Attention -** Saving images and masks can lead to very large files (up to 7.6 GB for 15M timesteps intrinsic phase with both images and masks).
 
 Examples of an .npy file for a full 15M timestep intrinsic phase can be downloaded from the following links:
-- macro_action with only the cube object: [google drive link](https://drive.google.com/file/d/1o4KV1VPLdI0rxRTAFhmRMrFGdph1M8J-/view?usp=sharing)
-- macro_action with the cube and tomato objects: [google drive link](https://drive.google.com/file/d/1CsBWzcbPGndsNV2wJBoikK6fG6szz2vm/view?usp=sharing)
-- joint with only the cube object: [google drive link](https://drive.google.com/file/d/1GPb49NNpLwqgnPvFr2rWjgm_k-Te-VqN/view?usp=sharing)
-
-These can also be downloaded with wget command:
-- macro_action with only the cube object:  
-`wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1o4KV1VPLdI0rxRTAFhmRMrFGdph1M8J-' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=1o4KV1VPLdI0rxRTAFhmRMrFGdph1M8J-" -O transitions_file.npz && rm -rf /tmp/cookies.txt`
-- macro_action with the cube and tomato objects:  
-`wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1CsBWzcbPGndsNV2wJBoikK6fG6szz2vm' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=1CsBWzcbPGndsNV2wJBoikK6fG6szz2vm" -O double_objects.npz && rm -rf /tmp/cookies.txt`
-- joint with the cube object:  
-`wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1GPb49NNpLwqgnPvFr2rWjgm_k-Te-VqN' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=1GPb49NNpLwqgnPvFr2rWjgm_k-Te-VqN" -O joints_transitions_file.npz && rm -rf /tmp/cookies.txt`
+Control|1 Object|2 Objects|3 Objects|
+---|--|--|--|
+Macro action|[transitions_macro_1obj.npz](https://drive.google.com/file/d/1Ts8uw9QWiUgloFw7dLBZpK5c4hUfFzQF/view?usp=sharing)|[transitions_macro_2obj.npz](https://drive.google.com/file/d/11RBRrsD7AuQzEqi3ZsIPGIZ-G3JXnWC7/view?usp=sharing)|[transitions_macro_3obj.npz](https://drive.google.com/file/d/1mQFLgnmP598BHRiUYl1Y1uzDaefxlmnU/view?usp=sharing)|
+Joints| [transitions_joints_1obj.npz](https://drive.google.com/file/d/1-pcfvUsx47FR69aMuQJBHbrXuFmJ1Ood/view?usp=sharing) | [transitions_joints_2obj.npz](https://drive.google.com/file/d/1MvdY5DflLaDwgVcq4f1a3bqxAM9ckfGC/view?usp=sharing) | [transitions_joints_3obj.npz](https://drive.google.com/file/d/1NOsEthE_cRhS7OCs9sazB23sNmFVQqlQ/view?usp=sharing) |
 
 **Note:** these are Numpyz compressed files, to use them check the baseline/config.yaml file and ensure data `experience_data:` points to the file and that `compressed_data: true`.
