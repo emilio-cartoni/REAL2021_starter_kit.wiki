@@ -1,5 +1,9 @@
 # Baseline 
 
+A description of the baseline can also be found in:  
+Emilio Cartoni, Davide Montella, Jochen Triesch, Gianluca Baldassarre, 2020, [An open-ended learning architecture to face the REAL 2020 simulated robot competition](https://arxiv.org/abs/2011.13880)
+
+
 ## Context description
 Before describing the system, let's bring back to memory the competition context in which it operates:
 
