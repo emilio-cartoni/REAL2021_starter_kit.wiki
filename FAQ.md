@@ -11,7 +11,7 @@
     If you want to try the baseline with cartesian control, you have to edit baseline/config.yml file and turn the autoconfig option to off to stop this error. Other changes might also be needed to ensure that the baseline works under cartesian control (untested).
 
 - **Error message during environment creation: make not found (CondaEnvException: Pip failed)**  
-    Some of the python packages are built during installation, so they need make and other programs to be compiled.  
+    Some of the python packages are built during installation (crlibm in particular), so they need make and other programs to be compiled.  
     On Ubuntu, it is possible to install these programs by doing:
     ```
     sudo apt-get install build-essential
