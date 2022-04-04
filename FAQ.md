@@ -10,7 +10,7 @@
     The baseline has been tested only with macro_action and joints control.
     If you want to try the baseline with cartesian control, you have to edit baseline/config.yml file and turn the autoconfig option to off to stop this error. Other changes might also be needed to ensure that the baseline works under cartesian control (untested).
 
-- **Error message during environment creation: make not found**  
+- **Error message during environment creation: make not found (CondaEnvException: Pip failed)**  
     Some of the python packages are built during installation, so they need make and other programs to be compiled.  
     On Ubuntu, it is possible to install these programs by doing:
     ```
@@ -20,4 +20,10 @@
     ```
     conda remove --name real_robots --all
     conda env create -f environment.yml
+    ```
+
+- **Error message when launching evaluation: ImportError: libGL.so.1: cannot open shared object file: No such file or directory**  
+    The baseline uses OpenCV (cv2) and OpenCV needs some libraries to be installed:
+    ```
+    sudo apt-get install libgl1-mesa-glx libglib2.0-0
     ```
